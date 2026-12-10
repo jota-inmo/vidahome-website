@@ -51,13 +51,17 @@ const EnergyRow = ({ letter, label, color, isActive }: { letter: string, label: 
     </div>
 );
 
-const EnergyScale = ({ activeLetter, title, value, unit, icon }: { activeLetter: string | null | undefined, title: string, value?: string | number | null | undefined, unit: string, icon: React.ReactNode }) => {
+const EnergyScale = ({ activeLetter, title, value, unit, icon, status }: { activeLetter: string | null | undefined, title: string, value?: string | number | null | undefined, unit: string, icon: React.ReactNode, status?: 'vigente' | 'en_tramite' | 'exento' | 'sin_datos' }) => {
     const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
     const colors = ['bg-[#00A651]', 'bg-[#4DB748]', 'bg-[#B3D135]', 'bg-[#FFF200]', 'bg-[#FBB03B]', 'bg-[#F26522]', 'bg-[#ED1C24]'];
     const t = useTranslations('Property');
 
-    const normalizedActive = activeLetter?.toUpperCase().trim();
-    const isEnTramite = !normalizedActive || normalizedActive === 'EN TRAMITE' || normalizedActive === 'EN TRÁMITE' || normalizedActive === '—' || !letters.includes(normalizedActive);
+    // Estado del certificado (regla 171 del CRM): vigente → la letra; en
+    // trámite / exento → rótulo; sin datos → G, igual que Idealista.
+    const normalizedActive = status === 'sin_datos' ? 'G' : activeLetter?.toUpperCase().trim();
+    const isExento = status === 'exento';
+    const isEnTramite = isExento || status === 'en_tramite' || !normalizedActive || !letters.includes(normalizedActive);
+    const overlayText = isExento ? t('exempt') : t('inProcess');
 
     return (
         <div className="bg-slate-50/50 dark:bg-slate-900/30 p-8 border border-slate-100 dark:border-slate-800/50 rounded-sm">
@@ -79,14 +83,14 @@ const EnergyScale = ({ activeLetter, title, value, unit, icon }: { activeLetter:
 
                 {isEnTramite && (
                     <div className="absolute inset-0 flex items-center justify-center bg-white/60 dark:bg-slate-950/60 backdrop-blur-[2px] border-2 border-dashed border-slate-200 dark:border-slate-800 rotate-[-5deg]">
-                        <span className="text-xl font-bold tracking-[0.3em] uppercase text-slate-400 opacity-80">{t('inProcess')}</span>
+                        <span className="text-xl font-bold tracking-[0.3em] uppercase text-slate-400 opacity-80">{overlayText}</span>
                     </div>
                 )}
             </div>
 
             <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
                 <div className="flex justify-between items-end">
-                    <span className="text-[10px] uppercase tracking-widest text-slate-400">{isEnTramite ? t('inProcess') : t('value')}</span>
+                    <span className="text-[10px] uppercase tracking-widest text-slate-400">{isEnTramite ? overlayText : t('value')}</span>
                     <span className="text-2xl font-serif">
                         {isEnTramite ? '-' : value || '-'}
                         {!isEnTramite && <span className="text-[10px] ml-2 font-sans font-light text-slate-400">{unit}</span>}
@@ -417,6 +421,7 @@ export function PropertyDetailClient({ property: initialProperty }: PropertyDeta
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <EnergyScale 
                                     activeLetter={property.energy_label}
+                                    status={property.energy_status}
                                     title={t('energyConsumption')}
                                     value={property.energy_consumption}
                                     unit={t('energyConsumptionUnit')}
@@ -424,6 +429,7 @@ export function PropertyDetailClient({ property: initialProperty }: PropertyDeta
                                 />
                                 <EnergyScale 
                                     activeLetter={property.emissions_label}
+                                    status={property.energy_status}
                                     title={t('emissions')}
                                     value={property.emissions_value}
                                     unit={t('emissionsUnit')}
