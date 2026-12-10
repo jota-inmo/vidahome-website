@@ -10,6 +10,7 @@ import { checkRateLimit } from '@/lib/rate-limit';
 import { parseSpanishNumber } from '@/lib/utils/parse-spanish-number';
 import { getPublicCoords, coerceCoord } from '@/lib/utils/coords';
 import { encargoToFullDataShape } from '@/lib/utils/encargo-shape';
+import { resolveWebEnergyCertificate } from '@/lib/utils/energy-certificate';
 import { fillFeatured, FEATURED_COUNT } from '@/lib/utils/featured-fill';
 import { getPublicTenantClient, getPublicTenantContext } from '@/lib/tenantClient';
 import { unstable_cache } from 'next/cache';
@@ -53,7 +54,10 @@ const ENCARGO_COLUMNS_FOR_WEB =
     // Coords duales: lat_exacta + lng_exacta nunca salen tal cual al
     // visitor — pasan por getPublicCoords con jitter por defecto.
     // ubicacion_exacta_publica es el opt-in del agente (default false).
-    'lat_exacta, lng_exacta, ubicacion_exacta_publica';
+    'lat_exacta, lng_exacta, ubicacion_exacta_publica, ' +
+    // Estado del certificado energético (vigente / en_tramite / exento),
+    // añadido a la vista por la migración del CRM 20261210100000.
+    'edi_cee_estado';
 
 /**
  * Helper to map next-intl locale to description key
@@ -525,11 +529,18 @@ export async function getPropertyDetailAction(idOrRef: number | string, locale: 
             precioalq: precioalqFinal,
             // Use resolved poblacion from DB column (preferred) over full_data fallback
             poblacion: (meta as any).poblacion || fullData.poblacion || '',
-            // Energy Certificate (from property_metadata, selected above)
-            energy_label: (meta as any).energy_label || null,
-            energy_consumption: (meta as any).energy_consumption || null,
-            emissions_label: (meta as any).emissions_label || null,
-            emissions_value: (meta as any).emissions_value || null,
+            // Certificado energético: del ENCARGO del CRM (fuente única); las
+            // columnas antiguas de property_metadata solo si no hay encargo.
+            ...(() => {
+                const cee = resolveWebEnergyCertificate(encargoRow, meta as Record<string, unknown>);
+                return {
+                    energy_status: cee.estado,
+                    energy_label: cee.energy_label,
+                    energy_consumption: cee.energy_consumption,
+                    emissions_label: cee.emissions_label,
+                    emissions_value: cee.emissions_value,
+                };
+            })(),
             // Cierre con motivo (vendido/alquilado/traspasado dentro del grace
             // period). El UI usa este flag para renderizar el sello rotado y
             // grayscale + bloquear el formulario de contacto.

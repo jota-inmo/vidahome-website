@@ -111,6 +111,8 @@ export interface PropertyDetails {
     all_descriptions?: Record<string, string>;
     habdobles?: number;
     // Energy Certificate (from encargos table)
+    /** vigente | en_tramite | exento | sin_datos (sin datos se pinta G, como Idealista). */
+    energy_status?: 'vigente' | 'en_tramite' | 'exento' | 'sin_datos';
     energy_label?: string | null;
     energy_consumption?: number | string | null;
     emissions_label?: string | null;

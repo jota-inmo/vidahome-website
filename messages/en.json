@@ -133,6 +133,7 @@
         "emissions": "Emissions",
         "emissionsUnit": "kg CO2/m² year",
         "inProcess": "In Process",
+        "exempt": "Exempt",
         "moreEfficient": "More efficient",
         "lessEfficient": "Less efficient",
         "value": "Value",
