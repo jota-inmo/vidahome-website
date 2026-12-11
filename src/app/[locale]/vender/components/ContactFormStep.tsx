@@ -4,7 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { SellFormState, COUNTRY_CODES, CountryCode } from '@/types/sell-form';
 import { usePhoneValidation } from '@/lib/hooks/usePhoneValidation';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { legalDocumentUrl } from '@/lib/legalDocs';
 import { toast } from 'sonner';
 
 interface ContactFormStepProps {
@@ -33,6 +34,7 @@ export const ContactFormStep: React.FC<ContactFormStepProps> = ({
   loading = false
 }) => {
   const t = useTranslations('Vender');
+  const locale = useLocale();
   const initialCountry = getCountryCodeFromPhoneCode(formState.indicativoPais || '+34');
   const phone = usePhoneValidation(initialCountry);
   const [emailError, setEmailError] = useState('');
@@ -266,7 +268,7 @@ export const ContactFormStep: React.FC<ContactFormStepProps> = ({
           />
           <label htmlFor="gdpr-valuation" className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed cursor-pointer">
             {t('contactPrivacy')}{' '}
-            <a href="/legal/privacidad" target="_blank" className="text-lime-600 dark:text-brand-accent underline">
+            <a href={legalDocumentUrl('privacy-notice', locale)} target="_blank" rel="noopener noreferrer" className="text-lime-600 dark:text-brand-accent underline">
               {t('contactPrivacyLink')}
             </a>.
           </label>

@@ -5,12 +5,13 @@ import { Navbar } from "@/components/Navbar";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Toaster } from "sonner";
 import { GlobalSchema } from "@/components/GlobalSchema";
-import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
+import Script from "next/script";
+import { LAWWWING_WIDGET_ID, LAWWWING_WIDGET_SRC } from "@/lib/legalDocs";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -115,12 +116,19 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
+      {/* Lawwwing (cookies + textos legales, Ponti & Partners): debe cargar
+          antes que cualquier otro script para bloquear cookies sin consentimiento. */}
+      <Script
+        id="lawwwing"
+        src={LAWWWING_WIDGET_SRC}
+        data-lwid={LAWWWING_WIDGET_ID}
+        strategy="beforeInteractive"
+      />
       <body
         className={`${playfair.variable} ${inter.variable} font-sans antialiased bg-white dark:bg-slate-950`}
       >
         <NextIntlClientProvider messages={messages}>
           <GlobalSchema />
-          <CookieConsent />
           <Navbar />
 
           <div className="pt-24 italic">

@@ -3,7 +3,6 @@ import { Metadata } from 'next';
 import { fetchPropertiesAction } from '@/app/actions';
 import { PropertyCatalogClient } from './PropertyCatalogClient';
 import { getTranslations, getLocale } from 'next-intl/server';
-import { Link } from '@/i18n/routing';
 import type { SortKey } from '@/lib/utils/property-sort';
 import { safeJsonLd } from '@/lib/utils/jsonLd';
 
@@ -134,10 +133,6 @@ export default async function PropiedadesPage({ searchParams }: PropiedadesPageP
                 <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
                     <div className="text-[10px] tracking-[0.3em] uppercase text-slate-400">
                         {f('rights', { year: 2026 })}
-                    </div>
-                    <div className="flex gap-12 text-[10px] tracking-[0.2em] uppercase font-medium">
-                        <Link href="/legal/aviso-legal" className="hover:opacity-50 transition-all">{f('aviso')}</Link>
-                        <Link href="/legal/privacidad" className="hover:opacity-50 transition-all">{f('privacidad')}</Link>
                     </div>
                 </div>
             </footer>

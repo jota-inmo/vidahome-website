@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { submitLeadAction } from '@/app/actions';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { legalDocumentUrl } from '@/lib/legalDocs';
 import { useAnalytics } from '@/lib/hooks/useAnalytics';
 
 interface ContactFormProps {
@@ -20,6 +21,7 @@ export const ContactForm = ({ cod_ofer, propertyRef }: ContactFormProps) => {
     const [error, setError] = useState<string | null>(null);
     const [gdprAccepted, setGdprAccepted] = useState(false);
     const t = useTranslations('Contact');
+    const locale = useLocale();
     const { trackConversion } = useAnalytics();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -142,7 +144,7 @@ export const ContactForm = ({ cod_ofer, propertyRef }: ContactFormProps) => {
                     />
                     <label htmlFor="gdpr-contact" className="text-xs text-slate-500 leading-relaxed cursor-pointer">
                         {t('gdprCheckbox')}{' '}
-                        <a href="/legal/privacidad" target="_blank" className="text-slate-900 dark:text-white underline">
+                        <a href={legalDocumentUrl('privacy-notice', locale)} target="_blank" rel="noopener noreferrer" className="text-slate-900 dark:text-white underline">
                             {t('gdprLink')}
                         </a>.
                     </label>

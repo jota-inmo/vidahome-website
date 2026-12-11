@@ -1,4 +1,3 @@
-import { Link } from '@/i18n/routing';
 import { getCompanySettingsAction } from '@/app/actions/settings';
 import { getTranslations, getLocale } from 'next-intl/server';
 import { translateSchedule } from '@/lib/utils/schedule-translator';
@@ -10,7 +9,7 @@ export async function Footer() {
 
     return (
         <footer className="py-24 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800 px-8">
-            <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-16">
+            <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-16">
                 <div>
                     <h4 className="font-serif text-xl mb-6">{t('sede')}</h4>
                     <a
@@ -39,20 +38,6 @@ export async function Footer() {
                         <p>{translateSchedule(settings.hours_week, locale)}</p>
                         <p>{translateSchedule(settings.hours_sat, locale)}</p>
                         <p className="mt-2 italic opacity-60">{t('outside')}</p>
-                    </div>
-                </div>
-                <div>
-                    <h4 className="font-serif text-xl mb-6">{t('legal')}</h4>
-                    <div className="flex flex-col gap-2">
-                        <Link href="/legal/aviso-legal" className="text-sm text-slate-500 leading-relaxed font-light hover:text-brand-navy dark:hover:text-white transition-all">
-                            {t('aviso')}
-                        </Link>
-                        <Link href="/legal/privacidad" className="text-sm text-slate-500 leading-relaxed font-light hover:text-brand-navy dark:hover:text-white transition-all">
-                            {t('privacidad')}
-                        </Link>
-                        <Link href="/legal/cookies" className="text-sm text-slate-500 leading-relaxed font-light hover:text-brand-navy dark:hover:text-white transition-all">
-                            {t('cookies')}
-                        </Link>
                     </div>
                 </div>
             </div>

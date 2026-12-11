@@ -1,10 +1,21 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 import { withSentryConfig } from "@sentry/nextjs";
+import { legalDocumentUrl, type LegalDocument } from "./src/lib/legalDocs";
 
 const withNextIntl = createNextIntlPlugin(
   './src/i18n/request.ts'
 );
+
+// Widget de Lawwwing: cdn.lawwwing.com sirve el cargador y el núcleo;
+// api.addaw.org, el módulo de accesibilidad que el núcleo inyecta.
+const LAWWWING_SCRIPT_HOSTS = 'https://cdn.lawwwing.com https://api.addaw.org';
+
+const LEGAL_REDIRECTS: ReadonlyArray<{ slug: string; document: LegalDocument }> = [
+  { slug: 'aviso-legal', document: 'legal-notice' },
+  { slug: 'privacidad', document: 'privacy-notice' },
+  { slug: 'cookies', document: 'cookie-policy' },
+];
 
 const nextConfig: NextConfig = {
   images: {
@@ -78,6 +89,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Textos legales: desde 2026-12 los sirve Lawwwing (Ponti & Partners).
+      // Las antiguas /<locale>/legal/* llevan al mismo texto en Lawwwing.
+      // 307 (no permanente): si Lawwwing cambia la URL, nadie la tiene cacheada.
+      ...LEGAL_REDIRECTS.map(({ slug, document }) => ({
+        source: `/:locale(es|en|fr|de|it|pl)/legal/${slug}`,
+        destination: legalDocumentUrl(document, ':locale'),
+        permanent: false,
+      })),
       // ═══════════════════════════════════════════════════════════════
       // REDIRECCIONES CRM INMOVILLA → NUEVA WEB (URLs antiguas → nuevas)
       // ═══════════════════════════════════════════════════════════════
@@ -152,15 +171,15 @@ const nextConfig: NextConfig = {
     // resuelto en silencio.
     const isProd = process.env.NODE_ENV === 'production';
     const scriptSrc = isProd
-      ? "script-src 'self' 'unsafe-inline'"
-      : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
+      ? `script-src 'self' 'unsafe-inline' ${LAWWWING_SCRIPT_HOSTS}`
+      : `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${LAWWWING_SCRIPT_HOSTS}`;
     return [
       {
         source: '/(.*)',
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fotos15.inmovilla.com https://crm.inmovilla.com https://*.supabase.co wss://*.supabase.co https://api.ipify.org https://res.cloudinary.com https://*.ingest.de.sentry.io; media-src 'self' https://*.supabase.co; frame-src 'self' https://www.google.com https://maps.google.com; frame-ancestors 'none';`,
+            value: `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.addaw.org; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fotos15.inmovilla.com https://crm.inmovilla.com https://*.supabase.co wss://*.supabase.co https://api.ipify.org https://res.cloudinary.com https://*.ingest.de.sentry.io https://cdn.lawwwing.com https://api.lawwwing.com https://api.addaw.org; media-src 'self' https://*.supabase.co; frame-src 'self' https://www.google.com https://maps.google.com https://app.lawwwing.com; frame-ancestors 'none';`,
           },
           {
             key: 'X-Frame-Options',
