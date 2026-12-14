@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import { Navigation, Pagination, Autoplay, Keyboard, Zoom } from 'swiper/modules';
@@ -21,6 +21,16 @@ interface PropertyGalleryProps {
 export const PropertyGallery = ({ images, propertyLabel }: PropertyGalleryProps) => {
     const [isFullScreen, setIsFullScreen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(0);
+    const dialogRef = useRef<HTMLDialogElement>(null);
+
+    // <dialog> nativo: showModal() aporta capa superior, foco contenido, resto de la
+    // página inerte, Esc y devolución del foco al cerrar. Sin role/aria-modal ni trampa de foco manual.
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        if (isFullScreen && !dialog.open) dialog.showModal();
+        if (!isFullScreen && dialog.open) dialog.close();
+    }, [isFullScreen]);
 
     if (!images || images.length === 0) {
         return (
@@ -89,56 +99,63 @@ export const PropertyGallery = ({ images, propertyLabel }: PropertyGalleryProps)
                 </button>
             </div>
 
-            {/* Modal Pantalla Completa */}
-            {isFullScreen && (
-                <div className="fixed inset-0 z-[100] bg-black flex items-center justify-center animate-fadeIn">
-                    <button
-                        onClick={toggleFullScreen}
-                        className="absolute top-6 right-6 z-50 text-white/70 hover:text-white transition-colors"
-                        aria-label="Cerrar"
-                    >
-                        <X size={40} strokeWidth={1} />
-                    </button>
+            {/* Modal Pantalla Completa (el contenido solo se monta mientras está abierto) */}
+            <dialog
+                ref={dialogRef}
+                aria-label="Galería"
+                onClose={() => setIsFullScreen(false)}
+                className="m-0 h-full max-h-none w-full max-w-none items-center justify-center border-0 bg-black p-0 open:flex animate-fadeIn"
+            >
+                {isFullScreen && (
+                    <>
+                        <button
+                            onClick={toggleFullScreen}
+                            className="absolute top-6 right-6 z-50 text-white/70 hover:text-white transition-colors"
+                            aria-label="Cerrar"
+                        >
+                            <X size={40} strokeWidth={1} />
+                        </button>
 
-                    <Swiper
-                        modules={[Navigation, Pagination, Keyboard]}
-                        navigation
-                        pagination={{
-                            type: 'fraction',
-                            modifierClass: 'swiper-pagination-custom-',
-                            renderFraction: function (currentClass, totalClass) {
-                                return '<span class="' + currentClass + '"></span> / <span class="' + totalClass + '"></span>';
+                        <Swiper
+                            modules={[Navigation, Pagination, Keyboard]}
+                            navigation
+                            pagination={{
+                                type: 'fraction',
+                                modifierClass: 'swiper-pagination-custom-',
+                                renderFraction: function (currentClass, totalClass) {
+                                    return '<span class="' + currentClass + '"></span> / <span class="' + totalClass + '"></span>';
+                                }
+                            }}
+                            keyboard={{ enabled: true }}
+                            loop={true}
+                            className="h-full w-full"
+                        >
+                            {images.map((img, index) => (
+                                <SwiperSlide key={index} className="flex items-center justify-center bg-black">
+                                    <div className="relative w-[90vw] h-[90vh]">
+                                        <Image
+                                            src={img}
+                                            alt={propertyLabel ? `${propertyLabel} — foto ${index + 1}` : `Foto ${index + 1}`}
+                                            fill
+                                            className="object-contain shadow-2xl"
+                                            sizes="90vw"
+                                        />
+                                    </div>
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
+
+                        <style jsx global>{`
+                            .swiper-pagination-fraction {
+                                color: white;
+                                font-family: serif;
+                                bottom: 2rem;
+                                letter-spacing: 0.1em;
                             }
-                        }}
-                        keyboard={{ enabled: true }}
-                        loop={true}
-                        className="h-full w-full"
-                    >
-                        {images.map((img, index) => (
-                            <SwiperSlide key={index} className="flex items-center justify-center bg-black">
-                                <div className="relative w-[90vw] h-[90vh]">
-                                    <Image
-                                        src={img}
-                                        alt={propertyLabel ? `${propertyLabel} — foto ${index + 1}` : `Foto ${index + 1}`}
-                                        fill
-                                        className="object-contain shadow-2xl"
-                                        sizes="90vw"
-                                    />
-                                </div>
-                            </SwiperSlide>
-                        ))}
-                    </Swiper>
-
-                    <style jsx global>{`
-                        .swiper-pagination-fraction {
-                            color: white;
-                            font-family: serif;
-                            bottom: 2rem;
-                            letter-spacing: 0.1em;
-                        }
-                    `}</style>
-                </div>
-            )}
+                        `}</style>
+                    </>
+                )}
+            </dialog>
         </>
     );
 };
