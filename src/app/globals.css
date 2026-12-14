@@ -116,3 +116,13 @@ h3,
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
+
+/* Modales nativos: el scroll del diálogo o del fondo no se encadena a la página de detrás. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
