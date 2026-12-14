@@ -101,6 +101,13 @@
     "Property": {
         "backToResults": "Powrót do wyników",
         "summary": "Podsumowanie ogłoszenia",
+        "mediaSwitch": "Pokaż zdjęcia lub wideo",
+        "mediaPhotos": "Zdjęcia",
+        "videoTab": "Wideo",
+        "shortTab": "Short",
+        "playVideo": "Odtwórz wideo",
+        "playShort": "Odtwórz Short",
+        "watchOnYoutube": "Zobacz na YouTube",
         "floor": "Piętro",
         "groundFloor": "Parter",
         "floorN": "{n}. piętro",

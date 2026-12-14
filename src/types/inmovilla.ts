@@ -124,6 +124,10 @@ export interface PropertyDetails {
     // grayscale + sello "VENDIDO/ALQUILADO/TRASPASADO" cuando viene poblado.
     deactivation_reason?: string | null;
     deactivated_at?: string | null;
+    /** ID de YouTube (11 caracteres) del vídeo horizontal de la ficha; ya validado en servidor. */
+    video_id?: string | null;
+    /** ID de YouTube (11 caracteres) del Short vertical de la ficha; ya validado en servidor. */
+    short_id?: string | null;
     // Additional fields can be added here as needed
 }
 

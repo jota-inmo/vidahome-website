@@ -101,6 +101,13 @@
     "Property": {
         "backToResults": "Zurück zu den Ergebnissen",
         "summary": "Zusammenfassung",
+        "mediaSwitch": "Fotos oder Video anzeigen",
+        "mediaPhotos": "Fotos",
+        "videoTab": "Video",
+        "shortTab": "Short",
+        "playVideo": "Video abspielen",
+        "playShort": "Short abspielen",
+        "watchOnYoutube": "Auf YouTube ansehen",
         "floor": "Etage",
         "groundFloor": "Erdgeschoss",
         "floorN": "{n}. Etage",

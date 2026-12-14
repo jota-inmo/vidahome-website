@@ -1,6 +1,7 @@
 'use server';
 
 import { stripPrivateFields } from '@/lib/utils/privateFields';
+import { readVideoIds } from '@/lib/youtube';
 import { PropertyListEntry, PropertyDetails } from '@/types/inmovilla';
 import tiposMap from '@/lib/api/tipos_map.json';
 import localidadesMap from '@/lib/api/localidades_map.json';
@@ -546,6 +547,10 @@ export async function getPropertyDetailAction(idOrRef: number | string, locale: 
             // grayscale + bloquear el formulario de contacto.
             deactivation_reason: (meta as any).deactivation_reason || null,
             deactivated_at: (meta as any).deactivated_at || null,
+            // Vídeo (horizontal) y Short (vertical) de YouTube que el agente pega en el CRM
+            // (pub_overrides.video_url / short_url). Solo viajan los IDs ya validados.
+            video_id: readVideoIds((meta as { pub_overrides?: unknown }).pub_overrides).videoId,
+            short_id: readVideoIds((meta as { pub_overrides?: unknown }).pub_overrides).shortId,
         };
 
         return { success: true, data: propertyWithPhotos as unknown as PropertyDetails };

@@ -179,7 +179,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.addaw.org; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fotos15.inmovilla.com https://crm.inmovilla.com https://*.supabase.co wss://*.supabase.co https://api.ipify.org https://res.cloudinary.com https://*.ingest.de.sentry.io https://cdn.lawwwing.com https://api.lawwwing.com https://api.addaw.org; media-src 'self' https://*.supabase.co; frame-src 'self' https://www.google.com https://maps.google.com https://app.lawwwing.com; frame-ancestors 'none';`,
+            value: `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.addaw.org; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fotos15.inmovilla.com https://crm.inmovilla.com https://*.supabase.co wss://*.supabase.co https://api.ipify.org https://res.cloudinary.com https://*.ingest.de.sentry.io https://cdn.lawwwing.com https://api.lawwwing.com https://api.addaw.org; media-src 'self' https://*.supabase.co; frame-src 'self' https://www.google.com https://maps.google.com https://app.lawwwing.com https://www.youtube-nocookie.com; frame-ancestors 'none';`,
           },
           {
             key: 'X-Frame-Options',
