@@ -101,6 +101,13 @@
     "Property": {
         "backToResults": "Back to results",
         "summary": "Listing summary",
+        "mediaSwitch": "View photos or video",
+        "mediaPhotos": "Photos",
+        "videoTab": "Video",
+        "shortTab": "Short",
+        "playVideo": "Play the video",
+        "playShort": "Play the Short",
+        "watchOnYoutube": "Watch on YouTube",
         "floor": "Floor",
         "groundFloor": "Ground floor",
         "floorN": "Floor {n}",

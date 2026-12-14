@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { PropertyDetails } from '@/types/inmovilla';
-import { PropertyGallery } from '@/components/PropertyGallery';
+import { PropertyMedia } from '@/components/PropertyMedia';
 import { ContactForm } from '@/components/ContactForm';
 import { Logo } from '@/components/Logo';
 import { PropertyMap } from '@/components/PropertyMap';
@@ -287,9 +287,20 @@ export function PropertyDetailClient({ property: initialProperty }: PropertyDeta
             </button>
 
             <div className="relative">
-                <PropertyGallery
+                <PropertyMedia
                     images={property.fotos_lista || []}
                     propertyLabel={`${localizedType || t('defaultType')} en ${property.poblacion || 'La Safor'} — Ref. ${property.ref}`}
+                    videoId={property.video_id}
+                    shortId={property.short_id}
+                    labels={{
+                        switchLabel: t('mediaSwitch'),
+                        photos: t('mediaPhotos'),
+                        videoTab: t('videoTab'),
+                        shortTab: t('shortTab'),
+                        playVideo: t('playVideo'),
+                        playShort: t('playShort'),
+                        watchOnYoutube: t('watchOnYoutube'),
+                    }}
                 />
                 {closedReason && (
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden z-20">

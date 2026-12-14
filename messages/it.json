@@ -101,6 +101,13 @@
     "Property": {
         "backToResults": "Torna ai risultati",
         "summary": "Riepilogo annuncio",
+        "mediaSwitch": "Vedi foto o video",
+        "mediaPhotos": "Foto",
+        "videoTab": "Video",
+        "shortTab": "Short",
+        "playVideo": "Riproduci il video",
+        "playShort": "Riproduci lo Short",
+        "watchOnYoutube": "Guarda su YouTube",
         "floor": "Piano",
         "groundFloor": "Piano terra",
         "floorN": "{n}° piano",
