@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { checkAuthAction, logoutAction } from '@/app/actions';
 import { Link } from '@/i18n/routing';
-import { LayoutDashboard, Film, Star, LogOut, ExternalLink, Languages, BookOpen, FileText } from 'lucide-react';
+import { LayoutDashboard, Film, Star, LogOut, ExternalLink, Languages, BookOpen, FileText, Instagram } from 'lucide-react';
 
 export default function AdminDashboard() {
     const [authorized, setAuthorized] = useState<boolean | null>(null);
@@ -57,6 +57,13 @@ export default function AdminDashboard() {
             icon: <FileText className="w-6 h-6" />,
             href: '/admin/legal',
             color: 'from-slate-500 to-slate-700'
+        },
+        {
+            title: 'Material para Instagram',
+            desc: 'Subir fotos y vídeos, y copiar su enlace',
+            icon: <Instagram className="w-6 h-6" />,
+            href: '/admin/instagram',
+            color: 'from-pink-500 to-orange-500'
         },
     ];
 

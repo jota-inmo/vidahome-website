@@ -16,6 +16,7 @@ vi.mock('next/cache', () => ({ revalidateTag: vi.fn(), revalidatePath: vi.fn() }
 
 import * as blog from './blog';
 import * as analytics from './analytics';
+import * as instagramMedia from './instagram-media';
 import * as translations from './translations';
 import * as translateBlog from './translate-blog';
 import * as translateHero from './translate-hero';
@@ -33,6 +34,9 @@ const cases: Array<[string, () => Promise<unknown>]> = [
     ['deleteBlogPostAction', () => blog.deleteBlogPostAction('1')],
     ['uploadBlogImageAction', () => blog.uploadBlogImageAction(form)],
     ['getAnalyticsDashboard', () => analytics.getAnalyticsDashboard(30)],
+    ['createInstagramUploadAction', () => instagramMedia.createInstagramUploadAction('a.jpg', 10)],
+    ['listInstagramMediaAction', () => instagramMedia.listInstagramMediaAction()],
+    ['deleteInstagramMediaAction', () => instagramMedia.deleteInstagramMediaAction('instagram/a.jpg')],
     ['getPropertiesForTranslationAction', () => translations.getPropertiesForTranslationAction()],
     ['translateBlogPostAction', () => translateBlog.translateBlogPostAction()],
     ['translateBlogContentAction', () => translateBlog.translateBlogContentAction('1')],
