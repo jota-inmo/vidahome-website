@@ -22,7 +22,7 @@ const DEFAULT_SETTINGS: CompanySettings = {
     address: 'Carrer Joan XXIII, 1, 46730 Grau i Platja, Gandia, Valencia',
     hours_week: 'Lunes - Viernes: 09:00 - 14:00 y 17:00 - 20:00',
     hours_sat: 'Sábado: 09:30 - 13:30',
-    instagram_url: 'https://www.instagram.com/vidahome/'
+    instagram_url: 'https://www.instagram.com/vidahome.es/'
 };
 
 export async function getCompanySettingsAction(): Promise<CompanySettings> {
