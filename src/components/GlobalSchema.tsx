@@ -80,7 +80,7 @@ export function GlobalSchema() {
             }
         ],
         "sameAs": [
-            "https://www.instagram.com/vidahome/",
+            "https://www.instagram.com/vidahome.es/",
             "https://www.facebook.com/VidaHome.es/",
             "https://www.youtube.com/channel/UCU1h15pIZyix1JecTuINHeQ",
             "https://www.idealista.com/pro/vidahome/",
